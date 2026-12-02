@@ -3,16 +3,21 @@
 
 #include <stdio.h>
 
+#define GENERATOR_START switch(state) { case 0 :
+#define GENERATOR_YIELD(counter) do {state = __LINE__; return counter; case __LINE__:} while(0)
+#define GENERATOR_STOP }
+
 int range(int start, int end)
 {
 	static int counter = 0, state = 0;
 
-	switch(state) {
-		case 0 :
-			for (counter = start; counter < end; ++counter) {
-				state = __LINE__; return counter; case __LINE__:
-			}
+	GENERATOR_START;
+
+	for (counter = start; counter < end; ++counter) {
+		GENERATOR_YIELD(counter);
 	}
+
+	GENERATOR_STOP;
 
 	return 0;
 }
